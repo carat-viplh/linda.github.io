@@ -420,13 +420,35 @@ textarea {
 
 /* —— Home —— */
 .home-page {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h) - 6rem);
+  overflow: hidden;
+}
+
+.home-galaxy {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
   min-height: calc(100vh - var(--nav-h) - 6rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative;
   padding-bottom: 4rem;
+  pointer-events: none;
+}
+
+.home-content .btn,
+.home-content a,
+.home-content .shuffle-parent,
+.home-content .diagnostics {
+  pointer-events: auto;
 }
 
 .status-strip {
@@ -439,6 +461,7 @@ textarea {
   background: var(--surface-container-highest);
   border: 1px solid var(--primary-container);
   padding: 0.35rem 0.75rem;
+  pointer-events: none;
 }
 
 .status-dot {
